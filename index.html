@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub of Professional Websites</title>
+<meta name="claude:search" content="A link directory of professional websites. Each card shows a site’s logo, name and what it does, with a search box to filter the list and a link to visit each site.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#132238;--soft:#52627a;--line:#cdd7e5;--accent:#1f55d6;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a2b;--card:#18263c;--ink:#eaf0fa;--soft:#a9b8d0;--line:#2c3e5c;--accent:#8db0ff;--on:#0f1a2b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a2b;--card:#18263c;--ink:#eaf0fa;--soft:#a9b8d0;--line:#2c3e5c;--accent:#8db0ff;--on:#0f1a2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:48px 20px}
+h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.08;margin:0 0 24px;max-width:16ch;font-weight:800}
+input{width:100%;font:inherit;padding:12px 16px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:24px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.head{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:12px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-size:1.5rem;font-weight:800;overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+li.cat{grid-column:1/-1;background:none;border:0;padding:20px 0 0;font-size:1.5rem;font-weight:800}
+h2{font-size:1.2rem;margin:0}
+p{margin:0;color:var(--soft);flex:1}
+a{color:var(--accent);font-weight:800}
+a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Welcome to the Hub of Professional Websites</h1>
+<input id="q" type="search" placeholder="Search websites" aria-label="Search websites">
+<ul id="list"></ul>
+<p id="none" hidden>No website matches your search.</p>
+</main>
+<script>
+const sites=[{"name":"ChatGPT","work":"OpenAI’s assistant for questions, writing and code.","url":"https://chatgpt.com","cat":"AI chatbots and assistants"},
+{"name":"Gemini","work":"Google’s AI assistant.","url":"https://gemini.google.com","cat":"AI chatbots and assistants"},
+{"name":"Claude","work":"Anthropic’s assistant for writing, analysis and code.","url":"https://claude.ai","cat":"AI chatbots and assistants"},
+{"name":"Microsoft Copilot","work":"Microsoft’s AI assistant.","url":"https://copilot.microsoft.com","cat":"AI chatbots and assistants"},
+{"name":"Perplexity","work":"AI search with cited answers.","url":"https://www.perplexity.ai","cat":"AI chatbots and assistants"},
+{"name":"DeepSeek","work":"Chat assistant for reasoning and code.","url":"https://chat.deepseek.com","cat":"AI chatbots and assistants"},
+{"name":"Grok","work":"xAI’s chat assistant.","url":"https://grok.com","cat":"AI chatbots and assistants"},
+{"name":"Meta AI","work":"Meta’s AI assistant.","url":"https://www.meta.ai","cat":"AI chatbots and assistants"},
+{"name":"Mistral AI","work":"AI models and assistant from a French company.","url":"https://mistral.ai","cat":"AI chatbots and assistants"},
+{"name":"NotebookLM","work":"Study and summarise your own documents.","url":"https://notebooklm.google.com","cat":"AI chatbots and assistants"},
+{"name":"Leonardo AI","work":"Generate art and game assets.","url":"https://leonardo.ai","cat":"AI image generation"},
+{"name":"Midjourney","work":"Create artistic images from text.","url":"https://www.midjourney.com","cat":"AI image generation"},
+{"name":"Adobe Firefly","work":"Adobe’s image and media generator.","url":"https://firefly.adobe.com","cat":"AI image generation"},
+{"name":"Ideogram","work":"Images with readable text.","url":"https://ideogram.ai","cat":"AI image generation"},
+{"name":"Canva","work":"Easy graphic design for posts and posters.","url":"https://www.canva.com","cat":"AI image generation"},
+{"name":"Krea","work":"Real-time image generation and upscaling.","url":"https://www.krea.ai","cat":"AI image generation"},
+{"name":"Recraft","work":"Generate vectors, icons and brand art.","url":"https://www.recraft.ai","cat":"AI image generation"},
+{"name":"Bing Image Creator","work":"Microsoft’s text-to-image tool.","url":"https://www.bing.com/images/create","cat":"AI image generation"},
+{"name":"Craiyon","work":"Simple free image generator.","url":"https://www.craiyon.com","cat":"AI image generation"},
+{"name":"Clipdrop","work":"Quick AI photo editing tools.","url":"https://clipdrop.co","cat":"AI image generation"},
+{"name":"Runway","work":"Generate and edit video with AI.","url":"https://runwayml.com","cat":"AI video generation"},
+{"name":"Kling AI","work":"Turn text or images into video.","url":"https://klingai.com","cat":"AI video generation"},
+{"name":"Pika","work":"Short creative AI videos.","url":"https://pika.art","cat":"AI video generation"},
+{"name":"Luma AI","work":"AI video and visual creation.","url":"https://lumalabs.ai","cat":"AI video generation"},
+{"name":"Sora (discontinued)","work":"OpenAI’s video generator, now discontinued.","url":"https://openai.com/sora","cat":"AI video generation"},
+{"name":"Google Flow","work":"Google’s AI filmmaking tool.","url":"https://labs.google/fx/tools/flow","cat":"AI video generation"},
+{"name":"Hailuo AI","work":"Video from text or images.","url":"https://hailuoai.video","cat":"AI video generation"},
+{"name":"Vidu","work":"AI video generator.","url":"https://www.vidu.com","cat":"AI video generation"},
+{"name":"HeyGen","work":"Talking avatar videos.","url":"https://www.heygen.com","cat":"AI video generation"},
+{"name":"Synthesia","work":"Presenter videos with AI avatars.","url":"https://www.synthesia.io","cat":"AI video generation"},
+{"name":"CapCut","work":"Video editor for short videos.","url":"https://www.capcut.com","cat":"Video editing"},
+{"name":"VEED","work":"Online video editing and subtitles.","url":"https://www.veed.io","cat":"Video editing"},
+{"name":"Descript","work":"Edit video by editing its transcript.","url":"https://www.descript.com","cat":"Video editing"},
+{"name":"OpusClip","work":"Cut long videos into short clips.","url":"https://www.opus.pro","cat":"Video editing"},
+{"name":"InVideo","work":"Make videos from text prompts.","url":"https://www.invideo.io","cat":"Video editing"},
+{"name":"Kapwing","work":"Collaborative online video editor.","url":"https://www.kapwing.com","cat":"Video editing"},
+{"name":"Canva Video Editor","work":"Template-based video editing.","url":"https://www.canva.com/video-editor/","cat":"Video editing"},
+{"name":"Filmora","work":"Beginner-friendly desktop video editor.","url":"https://filmora.wondershare.com","cat":"Video editing"},
+{"name":"Vizard","work":"Turn long videos into clips.","url":"https://www.vizard.ai","cat":"Video editing"},
+{"name":"Submagic","work":"Animated captions for short videos.","url":"https://www.submagic.co","cat":"Video editing"},
+{"name":"ElevenLabs","work":"Realistic AI voices.","url":"https://elevenlabs.io","cat":"Voice, music and audio"},
+{"name":"Murf AI","work":"Voiceovers from text.","url":"https://murf.ai","cat":"Voice, music and audio"},
+{"name":"PlayHT (closed)","work":"AI voice service, shut down in December 2025.","url":"https://play.ht","cat":"Voice, music and audio"},
+{"name":"Suno","work":"Create songs from prompts.","url":"https://www.suno.com","cat":"Voice, music and audio"},
+{"name":"Udio","work":"AI music creation.","url":"https://www.udio.com","cat":"Voice, music and audio"},
+{"name":"Audacity","work":"Free audio editor.","url":"https://www.audacityteam.org","cat":"Voice, music and audio"},
+{"name":"Adobe Podcast","work":"Clean up speech recordings.","url":"https://podcast.adobe.com","cat":"Voice, music and audio"},
+{"name":"AI Sound Effect","work":"Generate sound effects.","url":"https://www.aisoundeffect.com","cat":"Voice, music and audio"},
+{"name":"Krisp","work":"Remove noise from calls.","url":"https://krisp.ai","cat":"Voice, music and audio"},
+{"name":"LALAL.AI","work":"Separate vocals and instruments.","url":"https://www.lalal.ai","cat":"Voice, music and audio"},
+{"name":"remove.bg","work":"Remove image backgrounds.","url":"https://www.remove.bg","cat":"Photos and design"},
+{"name":"Photoroom","work":"Product photos and backgrounds.","url":"https://www.photoroom.com","cat":"Photos and design"},
+{"name":"Fotor","work":"Online photo editor.","url":"https://www.fotor.com","cat":"Photos and design"},
+{"name":"Pixlr","work":"Browser photo editor.","url":"https://www.pixlr.com","cat":"Photos and design"},
+{"name":"Photopea","work":"Advanced free editor that opens PSD files.","url":"https://www.photopea.com","cat":"Photos and design"},
+{"name":"Visme","work":"Presentations and infographics.","url":"https://www.visme.co","cat":"Photos and design"},
+{"name":"Kittl","work":"Design with strong typography.","url":"https://www.kittl.com","cat":"Photos and design"},
+{"name":"Looka","work":"AI logo maker.","url":"https://looka.com","cat":"Photos and design"},
+{"name":"Brandmark","work":"Generate logos and brand kits.","url":"https://www.brandmark.io","cat":"Photos and design"},
+{"name":"Adobe Express","work":"Quick designs and social posts.","url":"https://www.adobe.com/express/","cat":"Photos and design"},
+{"name":"Blender","work":"Free 3D creation software.","url":"https://www.blender.org","cat":"3D and animation"},
+{"name":"Mixamo","work":"Rig and animate 3D characters.","url":"https://www.mixamo.com","cat":"3D and animation"},
+{"name":"DeepMotion","work":"Motion capture from video.","url":"https://www.deepmotion.com","cat":"3D and animation"},
+{"name":"Meshy","work":"3D models from text or images.","url":"https://www.meshy.ai","cat":"3D and animation"},
+{"name":"Tripo","work":"Fast AI 3D models.","url":"https://www.tripo3d.ai","cat":"3D and animation"},
+{"name":"Rodin","work":"AI 3D model generation.","url":"https://www.rodin.ai","cat":"3D and animation"},
+{"name":"Spline","work":"3D design for the web.","url":"https://www.spline.design","cat":"3D and animation"},
+{"name":"Kaedim","work":"3D assets for game studios.","url":"https://www.kaedim3d.com","cat":"3D and animation"},
+{"name":"Rive","work":"Interactive animations for apps.","url":"https://www.rive.app","cat":"3D and animation"},
+{"name":"Cascadeur","work":"AI-assisted character animation.","url":"https://www.cascadeur.com","cat":"3D and animation"},
+{"name":"Lovable","work":"Build apps by chatting.","url":"https://lovable.dev","cat":"Coding and website building"},
+{"name":"Bolt","work":"Build web apps in the browser.","url":"https://bolt.new","cat":"Coding and website building"},
+{"name":"Replit","work":"Code and host online.","url":"https://replit.com","cat":"Coding and website building"},
+{"name":"v0","work":"Generate interfaces and apps from prompts.","url":"https://v0.app","cat":"Coding and website building"},
+{"name":"Cursor","work":"AI code editor.","url":"https://cursor.com","cat":"Coding and website building"},
+{"name":"Google AI Studio","work":"Try and build with Gemini models.","url":"https://aistudio.google.com","cat":"Coding and website building"},
+{"name":"Hugging Face","work":"Share AI models and datasets.","url":"https://huggingface.co","cat":"Coding and website building"},
+{"name":"Replicate","work":"Run AI models through an API.","url":"https://replicate.com","cat":"Coding and website building"},
+{"name":"Framer","work":"Design and publish websites.","url":"https://www.framer.com","cat":"Coding and website building"},
+{"name":"Webflow","work":"Visual website builder.","url":"https://webflow.com","cat":"Coding and website building"},
+{"name":"Grammarly","work":"Grammar and writing help.","url":"https://www.grammarly.com","cat":"Writing, work and research"},
+{"name":"QuillBot","work":"Paraphrase and proofread text.","url":"https://quillbot.com","cat":"Writing, work and research"},
+{"name":"Jasper","work":"AI marketing content.","url":"https://www.jasper.ai","cat":"Writing, work and research"},
+{"name":"Writesonic","work":"AI content and SEO writing.","url":"https://writesonic.com","cat":"Writing, work and research"},
+{"name":"Gamma","work":"AI presentations and documents.","url":"https://gamma.app","cat":"Writing, work and research"},
+{"name":"Notion","work":"Notes, documents and projects.","url":"https://www.notion.so","cat":"Writing, work and research"},
+{"name":"Taskade","work":"Tasks and AI team workspace.","url":"https://www.taskade.com","cat":"Writing, work and research"},
+{"name":"DeepL","work":"Translate text and files.","url":"https://www.deepl.com","cat":"Writing, work and research"},
+{"name":"Consensus","work":"Search research papers for answers.","url":"https://www.consensus.app","cat":"Writing, work and research"},
+{"name":"Connected Papers","work":"Map related research papers.","url":"https://www.connectedpapers.com","cat":"Writing, work and research"},
+{"name":"vidIQ","work":"YouTube keyword and growth tools.","url":"https://vidiq.com","cat":"Creator tools and directories"},
+{"name":"TubeBuddy","work":"YouTube channel management.","url":"https://www.tubebuddy.com","cat":"Creator tools and directories"},
+{"name":"TubeSpanner","work":"Creator tool for YouTube.","url":"https://www.tubespanner.com","cat":"Creator tools and directories"},
+{"name":"Vidnoz","work":"AI video and avatar tools.","url":"https://www.vidnoz.com","cat":"Creator tools and directories"},
+{"name":"FlexClip","work":"Online video maker.","url":"https://www.flexclip.com","cat":"Creator tools and directories"},
+{"name":"Pexels","work":"Free stock photos and videos.","url":"https://www.pexels.com","cat":"Creator tools and directories"},
+{"name":"Pixabay","work":"Free images, video and music.","url":"https://pixabay.com","cat":"Creator tools and directories"},
+{"name":"Storyblocks","work":"Subscription stock media.","url":"https://www.storyblocks.com","cat":"Creator tools and directories"},
+{"name":"There’s An AI For That","work":"Directory of AI tools.","url":"https://www.aiforthat.com","cat":"Creator tools and directories"},
+{"name":"Futurepedia","work":"AI tool directory and tutorials.","url":"https://www.futurepedia.io","cat":"Creator tools and directories"}];
+const list=document.getElementById("list"),none=document.getElementById("none");
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function show(f){
+ list.textContent="";let last="";
+ sites.filter(s=>(s.name+" "+s.work).toLowerCase().includes(f.toLowerCase())).forEach(s=>{
+  if(s.cat!==last){last=s.cat;list.append(el("li","cat",s.cat))}
+  const li=el("li"),h=el("div","head"),l=el("div","logo",s.logo?"":s.name[0]),a=el("a","","Visit website");
+  const i=el("img");i.alt="";i.loading="lazy";i.onload=()=>{l.textContent="";l.append(i);i.loading="eager"};i.onerror=()=>i.remove();i.src="https://www.google.com/s2/favicons?sz=128&domain="+new URL(s.url).hostname;i.loading="eager";
+  a.href=s.url;a.target="_blank";a.rel="noopener";
+  h.append(l,el("h2","",s.name));li.append(h,el("p","",s.work),a);list.append(li);
+ });
+ none.hidden=list.children.length>0;
+}
+document.getElementById("q").addEventListener("input",e=>show(e.target.value));
+show("");
+</script>
+</body>
+</html>
